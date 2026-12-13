@@ -1,0 +1,225 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Rational Upper Bounds on the Sum-Difference Exponent and C_3a (C_3a <= 4687684450769913/3593842235630380)"
+  description: >-
+    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization establishing
+    exact rational upper bounds on the two-set sum-difference inequality
+    |X - Y| <= |X + Y|^lambda and on the Gyarmati-Hennecart-Ruzsa constant
+    C_3a (teorth/optimizationproblems constant 3a), improving Kleinwaks (2026,
+    PALOMAR-2026-09-30-000021, C_3a <= (13524 e - 7359) / (9451 e - 3286)
+    approx. 1.3123733021), the candidate bound of Eriksson (2026, C_3a <=
+    (1173 e - 596) / (814 e - 237) approx. 1.3122280616*), and
+    Gyarmati-Hennecart-Ruzsa (2007, 4/3). Adapts the entropic two-copy and multiscale Plunnecke-Ruzsa
+    transfer methodology of Kleinwaks (2026) with a newly constructed shifted
+    2-Copy + U non-Shannon architecture combining Matus (2007), E. P. Csirmaz and L. Csirmaz (2026, arXiv:2512.23316v2),
+    and DFZ_7 over a finite N = 30 symmetrized convolution grid, proving:
+    (1) all abelian groups: lambda <= 7194822468622638 / 4999999966830215;
+    (2) 2-torsion-free abelian groups: lambda <= 3593842235630380 / 2500000020490847;
+    (3) C_3a <= 4687684450769913 / 3593842235630380 approx. 1.304365674 <
+    1304366/1000000, using only standard axioms [propext, Classical.choice, Quot.sound].
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+    - "math.IT"
+  msc2020:
+    - "11B30"
+    - "11P70"
+    - "94A17"
+
+sources:
+  - title: "Improved sum-difference inequalities in abelian groups"
+    authors:
+      - "Logan J. Kleinwaks"
+    id: "https://palomar-registry.org/entry?id=PALOMAR-2026-09-30-000021&version=1"
+    type: "other"
+    location: "https://github.com/kleinwaks/sum-difference"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Substantive upstream source [K2026c] proving lambda <=
+      (9451 e - 3286) / (5378 e + 787) approx. 1.454277449 and C_3a <=
+      (13524 e - 7359) / (9451 e - 3286) approx. 1.3123733021 via two-copy
+      entropic inequalities and the multiscale transfer C_3a <= 2 - 1 / lambda.
+      This formalization develops the entropy and multiscale transfer framework
+      in Lean 4.36.0 and extends it with a
+      shifted 2-Copy + U non-Shannon architecture (Matus 2007, E. P. Csirmaz & L. Csirmaz 2026, DFZ_7) and
+      exact finite N = 30 convolution grid certificates tightening the bounds
+      to lambda <= 1.4375369 (2-torsion-free) and C_3a <= 4687684450769913 /
+      3593842235630380 approx. 1.304365674.
+  - title: "Sums and differences of finite sets"
+    authors:
+      - "Katalin Gyarmati"
+      - "Francois Hennecart"
+      - "Imre Z. Ruzsa"
+    id: "doi:10.7169/facm/1229618749"
+    type: "paper"
+    location: "Functiones et Approximatio Commentarii Mathematici 37 (2007), no. 1, 175-186"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Introduces C_3a and establishes the classical upper bound C_3a <= 4/3 ([GHR2007])."
+  - title: "Infinitely many information inequalities"
+    authors:
+      - "Frantisek Matus"
+    id: "doi:10.1109/isit.2007.4557201"
+    type: "paper"
+    location: "Proc. IEEE International Symposium on Information Theory (ISIT 2007), 41-44"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Infinite five-variable non-Shannon information inequalities formalized in SumDiffUpperBound/MatusAndCsirmaz.lean."
+  - title: "Information Inequalities for Five Random Variables"
+    authors:
+      - "E. P. Csirmaz"
+      - "Laszlo Csirmaz"
+    id: "doi:10.48550/arxiv.2512.23316"
+    type: "paper"
+    location: "arXiv:2512.23316v2 (2026), Section 9, eq. (31)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Five-variable infinite non-Shannon inequality family C5 formalized in SumDiffUpperBound/FiveVarEntropy.lean and MatusAndCsirmaz.lean (Section 9 also restates Matus's 2007 family)."
+  - title: "Book Inequalities"
+    authors:
+      - "Laszlo Csirmaz"
+    id: "doi:10.1109/tit.2014.2352273"
+    type: "paper"
+    location: "IEEE Transactions on Information Theory 60 (2014), no. 11, 6811-6818"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Historical background on four-variable book inequalities."
+  - title: "Non-Shannon Information Inequalities in Four Random Variables"
+    authors:
+      - "Randall Dougherty"
+      - "Christopher Freiling"
+      - "Kenneth Zeger"
+    id: "doi:10.48550/arxiv.1104.3602"
+    type: "paper"
+    location: "arXiv:1104.3602 (2011)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Four-variable non-Shannon inequality DFZ_7 verified in SumDiffUpperBound/CopyTowerChecker.lean and NonShannonInequalities.lean."
+  - title: "Exact Minimax Duality and Sharp World Records for the Two-Copy Matus-Csirmaz Sum-Difference Hierarchy"
+    authors:
+      - "Lluis Eriksson"
+    id: "https://airr.science/papers/ARR-2026-4W1AYWVB5V8819ZB"
+    type: "paper"
+    location: "https://airr.science/papers/ARR-2026-4W1AYWVB5V8819ZB"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Candidate upper bound [Eri2026] (AIRR.SCIENCE ARR-2026-4W1AYWVB5V8819ZB): lambda_inf = (814 e - 237)/(455 e + 122) approx. 1.45397034 and C_3a <= (1173 e - 596)/(814 e - 237) approx. 1.3122280616*."
+  - title: "Optimization Problems: Constant 3a (Gyarmati-Hennecart-Ruzsa sum-difference constant)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/3a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/3a.md"
+    relationship: "background"
+    note: "Public problem table defining C_3a and tracking upper and lower bounds."
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-09-30-000021&version=1"
+    relationship: "adapts"
+    note: >-
+      Adapts the entropic two-copy sum-difference framework and multiscale
+      Plunnecke-Ruzsa transfer from Logan J. Kleinwaks's Palomar entry
+      PALOMAR-2026-09-30-000021 v1 (https://github.com/kleinwaks/sum-difference),
+      extending it with a shifted 2-Copy + U non-Shannon certificate over an
+      N = 30 symmetrized convolution grid.
+
+status:
+  scope: >-
+    Complete formal proof of C3aGHR.c3a_ghr_upper_bound on Mathlib v4.36.0
+    using only [propext, Classical.choice, Quot.sound], with zero sorry in
+    the proof development (excluding the Comparator placeholder in Challenge.lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "C3aGHR.c3a_ghr_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline numerical linear-programming and tree-search scripts discovered
+        the finite-entropy cut-tree weights, subspace witnesses, and N = 30
+        rational convolution grid bounds (outside the trusted base; every
+        resulting certificate is verified inside Lean 4.36.0). AI assistance
+        drafted and refactored the Lean 4.36.0 formalization of finite Shannon
+        entropy, non-Shannon copy-tower inequalities, subspace witness algebra,
+        multiscale Plunnecke-Ruzsa transfer, and grid verifiers (using rfl,
+        decide, simp, omega, linarith, ring, positivity, norm_num, nlinarith,
+        and field_simp).
+
+fidelity:
+  divergences: >-
+    The formal statement matches the definition of C_3a in
+    Gyarmati-Hennecart-Ruzsa (2007) and teorth/optimizationproblems
+    constants/3a.md: IsAdmissibleGHR directly quantifies existentially over
+    K > 0 and c > 0 matching |A + B| << |A| and |A - B| >> |A + B|^t verbatim,
+    and transfer_upper_bound eliminates C(K) for arbitrary K > 0. For
+    pairExponent, the theorem certifies BddBelow and 1 <= pairExponent; for
+    C_3a, it certifies BddAbove and 0 <= C_3a under Mathlib's sSup empty = 0
+    convention (nonemptiness of the admissible set is not formalized in this
+    upper-bound package). Limitation: the proved upper bound C_3a <=
+    4687684450769913/3593842235630380 remains above known lower bounds (around
+    1.21418) and does not determine the exact value of C_3a or pairExponent.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Builds cleanly under Lean 4.36.0 and Mathlib v4.36.0 with standard axioms
+    [propext, Classical.choice, Quot.sound] only; no independent human or
+    third-party referee report accompanies this formalization.
+
+alignment:
+  namespace: "C3aGHR"
+  statements:
+    - source: "teorth/optimizationproblems constant 3a (Gyarmati-Hennecart-Ruzsa constant)"
+      lean: "C3aGHR.c3a_ghr_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves the all-abelian-groups bound (<= 7194822468622638/4999999966830215),
+        the 2-torsion-free bound (<= 3593842235630380/2500000020490847),
+        pairExponent boundedness below and upper bound, and C_3a <=
+        4687684450769913/3593842235630380 < 1304366/1000000 < 1312373/1000000.
+    - source: "All-abelian-groups two-set sum-difference bound"
+      lean: "C3aGHR.CertData.all_abelian_pair_bound"
+      module: "SumDiffUpperBound.RationalCertificates"
+      status: "proved"
+      note: "Valid in every abelian group (including F_2^n) without a 2-torsion assumption."
+    - source: "2-torsion-free abelian group two-set sum-difference bound"
+      lean: "C3aGHR.CertData.two_torsion_free_pair_bound"
+      module: "SumDiffUpperBound.RationalCertificates"
+      status: "proved"
+      note: "Valid in every 2-torsion-free abelian group, in particular Z."
+    - source: "Multiscale Plunnecke-Ruzsa transfer theorem"
+      lean: "C3aGHR.transfer_upper_bound"
+      module: "SumDiffUpperBound.EntropyAndTransfer"
+      status: "proved"
+      note: "Proves that |X - Y| <= |X + Y|^lambda over Z implies C_3a <= 2 - 1 / lambda."
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0. Draws on the sum-difference and
+  information-inequality literature of Gyarmati, Hennecart, and Ruzsa (2007),
+  Matus (2007), Dougherty, Freiling, and Zeger (2011), E. P. Csirmaz and
+  L. Csirmaz (2026), and Kleinwaks (2026).
