@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Geometric-Chain Lower Bound C_3a > 1.214181425095974371"
+  description: >-
+    Lean 4.36.0 and Mathlib v4.36.0 formalization establishing the strict lower
+    bound 1214181425095974371 / 10^18 < MaskedDigit.C3a on the
+    Gyarmati-Hennecart-Ruzsa sum-difference constant C_3a
+    (teorth/optimizationproblems constant 3a). Combines an L = 64 resonant
+    geometric-chain single-set sum-difference witness with exponent
+    R = 1272558363897332140 / 10^18 and a formalized Bertrand-prime cyclic
+    compression and Cauchy-Schwarz collision transfer proving
+    2 - 1 / R < MaskedDigit.C3a.
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B30"
+    - "11P70"
+
+sources:
+  - title: "Geometric-Chain Sum-Difference Witness and Bertrand-Prime Transfer for C_3a > 1.214181425095974371"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original Lean 4 formalization combining the L = 64 resonant
+      geometric-chain finite witness (|S + S|^R < |S - S| at
+      R = 1272558363897332140 / 10^18) with a formalized Bertrand-prime cyclic
+      compression transfer proving 2 - 1 / R < C_3a.
+  - title: "Masked-digit sum-difference bound (GHRConstant.lean definitions)"
+    authors:
+      - "Logan Kleinwaks"
+    id: "https://github.com/kleinwaks/masked-digit-sum-difference-bound/tree/352ab86effecb7efce415507a8c781ec158b86e0"
+    type: "other"
+    location: "https://github.com/kleinwaks/masked-digit-sum-difference-bound/blob/352ab86effecb7efce415507a8c781ec158b86e0/RequestProject/GHRConstant.lean"
+    relationship: "other"
+    note: >-
+      The four statement definitions MaskedDigit.sumFinset,
+      MaskedDigit.diffFinset, MaskedDigit.GHRAdmissible, and MaskedDigit.C3a are
+      reused verbatim under Apache-2.0 (see THIRD_PARTY_NOTICES.md).
+    author_endorsement: "not-contacted"
+  - title: "Sums and differences of finite sets"
+    authors:
+      - "Katalin Gyarmati"
+      - "Francois Hennecart"
+      - "Imre Z. Ruzsa"
+    id: "doi:10.7169/facm/1229618749"
+    type: "paper"
+    location: "https://doi.org/10.7169/facm/1229618749"
+    relationship: "background"
+    note: >-
+      Introduces the GHR constant C_3a and the base-q dilution lemma formalized
+      in C3eDual/C3aTransfer.lean.
+    author_endorsement: "not-contacted"
+  - title: "Sums of finite sets"
+    authors:
+      - "Imre Z. Ruzsa"
+    id: "doi:10.1007/978-1-4612-2418-1_21"
+    type: "paper"
+    location: "https://doi.org/10.1007/978-1-4612-2418-1_21"
+    relationship: "background"
+    note: >-
+      Foundational reference on sum-difference exponents of finite integer sets.
+    author_endorsement: "not-contacted"
+  - title: "Optimization Problems: Constant 3a (Gyarmati-Hennecart-Ruzsa constant)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/3a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/3a.md"
+    relationship: "background"
+    note: >-
+      Problem registry tracking upper and lower bounds for C_3a.
+
+related_formalizations:
+  - id: "PALOMAR-2026-10-29-000038"
+    relationship: "independent"
+    note: >-
+      Prior Palomar lower bound C_3a > 1.21418 using the same MaskedDigit.C3a
+      statement interface; this package uses an independent L = 64
+      geometric-chain witness and cyclic-compression transfer.
+  - id: "PALOMAR-2026-12-16-000002"
+    relationship: "other"
+    note: >-
+      Companion Palomar upper bound C_3a <= 4687684450769913/3593842235630380
+      for the same constant in upper-bound-lean/.
+
+status:
+  scope: >-
+    Formalizes the L = 64 geometric-chain single-set witness, partition-function
+    dominance at R = 1272558363897332140 / 10^18, base-q GHR dilution lemma, and
+    Bertrand-prime cyclic-compression transfer proving
+    PalomarC3a.c3a_world_record in Solution.lean with zero sorry; Challenge.lean
+    retains the single intentional sorry placeholder for comparator checking.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "PalomarC3a.c3a_world_record"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline numerical parameter optimization and outward-rounded rational
+        strip certificate generation, combined with automated Lean 4 proof
+        drafting and modular kernel refactoring; all final theorems are verified
+        mechanically in Lean 4.36.0.
+
+fidelity:
+  divergences: >-
+    Proves the strict inequality (1214181425095974371 / 10^18 : R) < MaskedDigit.C3a
+    directly on the verbatim supremum definition MaskedDigit.C3a. The exact
+    transfer value 2 - 1 / R = 1545116727794664280 / 1272558363897332140 is
+    truncated to 18 decimal digits, and the cyclic-compression step proves
+    existence of a good prime-modulus hash via collision-energy averaging rather
+    than printing an explicit integer witness table. Challenge.lean contains one
+    intentional sorry placeholder for Palomar comparator, whereas Solution.lean
+    and all C3eDual modules have zero sorry.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Statement definitions, transfer lemmas, interval bounds, and axiom footprint
+    checked against teorth/optimizationproblems constant 3a; package configured
+    for Lean 4.36.0 and Palomar comparator verification.
+
+alignment:
+  namespace: "PalomarC3a"
+  statements:
+    - source: "teorth/optimizationproblems constant 3a strict lower bound"
+      lean: "PalomarC3a.c3a_world_record"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves (1214181425095974371 / 1000000000000000000 : R) < MaskedDigit.C3a.
+    - source: "General single-set to C_3a transfer theorem"
+      lean: "C3eDual.c3a_gt_two_sub_inv_of_finset"
+      module: "C3eDual.C3aTransfer"
+      status: "proved"
+      note: >-
+        Proves 2 - 1 / R < C3a from any nonempty finite S subset Z satisfying
+        |S + S|^R < |S - S| with R > 1.
+    - source: "Gyarmati-Hennecart-Ruzsa base-q dilution lemma"
+      lean: "C3eDual.ghr_baseQ_admissible"
+      module: "C3eDual.C3aTransfer"
+      status: "proved"
+      note: >-
+        Proves admissibility of 1 + log(|U - U| / |U + U|) / log(2a + 1) for
+        nonempty U subset [0, a] with |U + U| < |U - U|.
+    - source: "Single-set geometric-chain witness"
+      lean: "C3eDual.c3e_finset_record"
+      module: "C3eDual.NumericCert"
+      status: "proved"
+      note: >-
+        Proves existence of nonempty S subset Z with |S + S|^R < |S - S| at
+        R = 1272558363897332140 / 10^18.
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0. Reuses the verbatim MaskedDigit
+  statement definitions of Logan Kleinwaks (Apache-2.0) and builds on
+  Gyarmati-Hennecart-Ruzsa (2007) and Ruzsa (1996).
