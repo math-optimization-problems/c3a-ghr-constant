@@ -31,10 +31,12 @@ sources:
     type: "original-proof"
     relationship: "other"
     note: >-
-      Original Lean 4 formalization combining the L = 64 resonant
-      geometric-chain finite witness (|S + S|^R < |S - S| at
-      R = 1272558363897332140 / 10^18) with a formalized Bertrand-prime cyclic
-      compression transfer proving 2 - 1 / R < C_3a.
+      First presentation of this C_3a lower-bound proof. Reuses the C3eDual
+      L = 64 resonant geometric-chain finite witness (|S + S|^R < |S - S| at
+      R = 1272558363897332140 / 10^18) from G. Du's unpublished companion C_3e
+      lower-bound formalization (targeting teorth/optimizationproblems constant
+      3e), and newly formalizes the Bertrand-prime cyclic compression transfer
+      and base-q dilution proof in C3eDual/C3aTransfer.lean and Solution.lean.
   - title: "Masked-digit sum-difference bound (GHRConstant.lean definitions)"
     authors:
       - "Logan Kleinwaks"
@@ -43,10 +45,29 @@ sources:
     location: "https://github.com/kleinwaks/masked-digit-sum-difference-bound/blob/352ab86effecb7efce415507a8c781ec158b86e0/RequestProject/GHRConstant.lean"
     relationship: "other"
     note: >-
-      The four statement definitions MaskedDigit.sumFinset,
-      MaskedDigit.diffFinset, MaskedDigit.GHRAdmissible, and MaskedDigit.C3a are
-      reused verbatim under Apache-2.0 (see THIRD_PARTY_NOTICES.md).
+      Kleinwaks ([K2026b], teorth/optimizationproblems PR #146) formalizes
+      C_3a >= 1.19102809 (finite construction) and 1.19519192* (limit
+      construction) in Lean. The four statement definitions
+      MaskedDigit.sumFinset, MaskedDigit.diffFinset, MaskedDigit.GHRAdmissible,
+      and MaskedDigit.C3a are reused verbatim under Apache-2.0 (see
+      THIRD_PARTY_NOTICES.md).
     author_endorsement: "not-contacted"
+  - title: "Optimization Problems: Constant 3e (Unnormalized single-set sum-difference exponent)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/3e.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/3e.md"
+    relationship: "background"
+    note: >-
+      Problem catalog tracking C_3e lower bounds, including Carson Olafson's
+      PALOMAR-2026-12-02-000008 v1 (C_3e > 1.2725583638973), which transfers
+      via 2 - 1/R to approximately 1.21418142509595.
   - title: "Sums and differences of finite sets"
     authors:
       - "Katalin Gyarmati"
@@ -87,11 +108,21 @@ sources:
 
 related_formalizations:
   - id: "PALOMAR-2026-10-29-000038"
-    relationship: "independent"
+    relationship: "other"
     note: >-
-      Prior Palomar lower bound C_3a > 1.21418 using the same MaskedDigit.C3a
-      statement interface; this package uses an independent L = 64
-      geometric-chain witness and cyclic-compression transfer.
+      Prior Palomar lower bound C_3a > 1.21418 by Carson Olafson ([O2026]),
+      proved in Lean using a two-temperature cyclic compression construction
+      (N = 10^13, M = <4,5> cap [0,80], Bertrand prime, V = 2A dilation) on
+      Logan Kleinwaks's unchanged MaskedDigit.C3a definition and GHR principle
+      from kleinwaks/masked-digit-sum-difference-bound ([K2026b]). Distinct
+      formalization from [K2026b], sharing its statement interface.
+  - id: "PALOMAR-2026-12-02-000008"
+    relationship: "other"
+    note: >-
+      Prior Palomar lower bound C_3e > 1.2725583638973 by Carson Olafson
+      ([O2026b], github.com/carson-olaf/c3e-projected-semigroup-bound at commit
+      b11c5e3fc54dce67422aff1229b50216c36111f0). Applying 2 - 1/R gives
+      approximately 1.21418142509595, roughly 2e-14 below the bound proved here.
   - id: "PALOMAR-2026-12-16-000002"
     relationship: "other"
     note: >-
@@ -126,9 +157,8 @@ automation:
     - method: "agent"
       prompting_notes: >-
         Offline numerical parameter optimization and outward-rounded rational
-        strip certificate generation, combined with automated Lean 4 proof
-        drafting and modular kernel refactoring; all final theorems are verified
-        mechanically in Lean 4.36.0.
+        strip certificate generation, combined with AI-assisted Lean 4 proof
+        drafting.
 
 fidelity:
   divergences: >-
@@ -137,16 +167,18 @@ fidelity:
     transfer value 2 - 1 / R = 1545116727794664280 / 1272558363897332140 is
     truncated to 18 decimal digits, and the cyclic-compression step proves
     existence of a good prime-modulus hash via collision-energy averaging rather
-    than printing an explicit integer witness table. Challenge.lean contains one
-    intentional sorry placeholder for Palomar comparator, whereas Solution.lean
-    and all C3eDual modules have zero sorry.
+    than printing an explicit integer witness table. The theorem identifier
+    PalomarC3a.c3a_world_record is retained to match comparator.json. This
+    package uses Kleinwaks's forall K > 1 definition (MaskedDigit.C3a), whereas
+    upper-bound-lean/ uses the existential-K definition from constants/3a.md;
+    each bound holds on the stronger side of that quantifier choice.
+    Challenge.lean contains one sorry placeholder for Palomar comparator,
+    whereas Solution.lean and all C3eDual modules have zero sorry.
 
 review:
   status: "unreviewed"
   notes: >-
-    Statement definitions, transfer lemmas, interval bounds, and axiom footprint
-    checked against teorth/optimizationproblems constant 3a; package configured
-    for Lean 4.36.0 and Palomar comparator verification.
+    Unreviewed. Axiom footprint checked locally via AxiomAudit.lean.
 
 alignment:
   namespace: "PalomarC3a"
