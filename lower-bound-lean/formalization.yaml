@@ -76,10 +76,11 @@ sources:
     id: "doi:10.7169/facm/1229618749"
     type: "paper"
     location: "https://doi.org/10.7169/facm/1229618749"
-    relationship: "background"
+    relationship: "other"
     note: >-
-      Introduces the GHR constant C_3a and the base-q dilution lemma formalized
-      in C3eDual/C3aTransfer.lean.
+      Introduces the GHR constant C_3a and supplies the auxiliary base-q
+      dilution lemma formalized in C3eDual/C3aTransfer.lean for the strict
+      numerical lower bound.
     author_endorsement: "not-contacted"
   - title: "Sums of finite sets"
     authors:
@@ -107,6 +108,14 @@ sources:
       Problem registry tracking upper and lower bounds for C_3a.
 
 related_formalizations:
+  - id: "https://github.com/kleinwaks/masked-digit-sum-difference-bound/tree/352ab86effecb7efce415507a8c781ec158b86e0"
+    relationship: "adapts"
+    note: >-
+      Earlier Lean formalization by Logan Kleinwaks ([K2026b],
+      teorth/optimizationproblems PR #146, RequestProject/GHRConstant.lean).
+      This submission reuses its four MaskedDigit statement definitions
+      (sumFinset, diffFinset, GHRAdmissible, C3a) verbatim under Apache-2.0
+      (see THIRD_PARTY_NOTICES.md).
   - id: "PALOMAR-2026-10-29-000038"
     relationship: "other"
     note: >-
